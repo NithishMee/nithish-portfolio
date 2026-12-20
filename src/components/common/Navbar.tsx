@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from './ThemeToggle';
+import { FullscreenToggle } from './FullscreenToggle';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { ThemeMode } from '../../types';
 
@@ -150,11 +151,12 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
           </div>
         </nav>
 
-        {/* Right Side: Mobile Menu Button Toggle */}
-        <div className="lg:hidden flex items-center">
+        {/* Right Side: Fullscreen Toggle & Mobile Menu Button */}
+        <div className="flex items-center gap-2">
+          <FullscreenToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-xl glass-panel text-slate-800 dark:text-white hover:text-purple-500 transition-colors"
+            className="lg:hidden p-2.5 rounded-xl glass-panel text-slate-800 dark:text-white hover:text-purple-500 transition-colors"
             aria-label="Toggle Mobile Navigation Menu"
           >
             {mobileMenuOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
