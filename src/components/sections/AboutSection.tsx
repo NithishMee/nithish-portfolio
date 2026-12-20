@@ -52,7 +52,7 @@ export const AboutSection: React.FC = () => {
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-3 h-8 rounded-full bg-gradient-to-b from-sky-500 to-purple-600" />
                   <motion.h3 variants={itemVariants} className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                    Full Stack Developer & Engineering Undergrad
+                    Full Stack &amp; AI/ML Developer
                   </motion.h3>
                 </div>
 
