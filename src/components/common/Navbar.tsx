@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/80 dark:bg-[#090D16]/85 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/80 py-3.5 shadow-lg shadow-black/5'
+          ? 'bg-white/40 dark:bg-[#090D16]/40 backdrop-blur-md border-b border-slate-200/30 dark:border-slate-800/40 py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
