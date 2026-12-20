@@ -10,6 +10,7 @@ const navLinks = [
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Certifications', href: '#certifications' },
+  { name: 'Leadership', href: '#leadership' },
   { name: 'Resume', href: '#resume' },
   { name: 'Contact', href: '#contact' }
 ];
@@ -32,19 +33,25 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
         window.requestAnimationFrame(() => {
           setScrolled(window.scrollY > 20);
 
-          const scrollPosition = window.scrollY + 100;
+          const triggerLine = window.scrollY + Math.min(window.innerHeight * 0.35, 300);
+          let currentSection = navLinks[0].href.substring(1);
+
           for (const link of navLinks) {
             const section = link.href.substring(1);
             const element = document.getElementById(section);
             if (element) {
-              const top = element.offsetTop;
-              const height = element.offsetHeight;
-              if (scrollPosition >= top && scrollPosition < top + height) {
-                setActiveSection(section);
-                break;
+              const top = element.getBoundingClientRect().top + window.scrollY;
+              if (triggerLine >= top) {
+                currentSection = section;
               }
             }
           }
+
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10) {
+            currentSection = navLinks[navLinks.length - 1].href.substring(1);
+          }
+
+          setActiveSection(currentSection);
           ticking = false;
         });
         ticking = true;
@@ -52,6 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 

@@ -7,6 +7,7 @@ import { SkillsSection } from './components/sections/SkillsSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { CertificationsSection } from './components/sections/CertificationsSection';
 import { EducationSection } from './components/sections/EducationSection';
+import { LeadershipSection } from './components/sections/LeadershipSection';
 import { CodingProfilesSection } from './components/sections/CodingProfilesSection';
 import { ResumeSection } from './components/sections/ResumeSection';
 import { ContactSection } from './components/sections/ContactSection';
@@ -75,6 +76,7 @@ export function App() {
           <ProjectsSection onSelectProject={setSelectedProject} />
           <CertificationsSection onSelectCertificate={setSelectedCert} />
           <EducationSection />
+          <LeadershipSection />
           <CodingProfilesSection />
           <ResumeSection onOpenModal={() => setIsResumeModalOpen(true)} />
           <ContactSection />

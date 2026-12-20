@@ -65,6 +65,16 @@ export interface EducationItem {
   highlights: string[];
 }
 
+export interface LeadershipItem {
+  id: string;
+  role: string;
+  organization: string;
+  badge: string;
+  description: string;
+  highlights: string[];
+  icon: 'briefcase' | 'users';
+}
+
 export interface CodingProfile {
   name: string;
   platform: 'GitHub' | 'LinkedIn' | 'LeetCode' | 'HackerRank' | 'CodeChef';
