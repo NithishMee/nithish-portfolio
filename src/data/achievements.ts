@@ -1,6 +1,6 @@
 import { Achievement } from '../types';
 
-export const achievementsData: Achievement[] = ve me a [
+export const achievementsData: Achievement[] = [
   {
     id: 'bytes-ai-hackathon',
     title: 'Finalist – BYTES AI Hackathon',
